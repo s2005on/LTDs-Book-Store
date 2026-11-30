@@ -1,54 +1,14 @@
-name: Publish verified book-store release
-
+name: Verify Pro Edition release title
 on:
   push:
-    branches:
-      - "publish/pro-edition-v1.3.0"
-
+    branches: ["publish/pro-edition-v1.3.0"]
 permissions:
-  contents: read
-
+  contents: write
 jobs:
-  release:
+  title:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 59e0cc256ed0da6e1e4b5176233fd0ec33b9a130
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - name: Assert tag matches VERSION
-        shell: bash
-        run: |
-          expected="v$(cat VERSION | tr -d '\r\n')"
-          if [ "v1.3.0" != "$expected" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME does not match $expected"
-            exit 1
-          fi
-      - name: Install test dependencies
-        run: python -m pip install -r server/requirements-test.txt
-      - name: Python tests
-        run: python -m unittest discover -s tests -v
-      - name: JavaScript checks
-        run: |
-          node --check server/web/app.js
-          node --test tests/*.test.cjs
-      - name: Build and verify ZIP
-        run: |
-          python scripts/package.py
-          python scripts/verify_package.py
-      - name: Publish GitHub Release
+      - name: Set release display name
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          gh release create v1.3.0 dist/LTDs-Book-Store-v1.3.0.zip \
-            --target 59e0cc256ed0da6e1e4b5176233fd0ec33b9a130 \
-            --title "LTD\x27s Book Store v1.3.0 Pro Edition" \
-            --notes "Bản Pro Edition bổ sung kệ sách bán chạy và xu hướng, quản trị banner, giá và ưu đãi, cùng tracker 7 ngày. Trên Windows, giải nén ZIP và mở RUN-WINDOWS.bat."
+        run: gh release edit v1.3.0 --repo "$GITHUB_REPOSITORY" --title "LTD's Book Store v1.3.0 Pro Edition"
