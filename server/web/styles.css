@@ -1880,3 +1880,22 @@ svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width:
   .detail-lower-grid { grid-template-columns: 1fr; padding: 18px 20px; }
   .sticky-cart-actions .button-outline { display: none; }
 }
+
+/* The offer is attached to the featured cover and stays in the document flow. */
+.hero .offer-bar { position: relative; inset: auto; grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1.4rem; padding: 14px clamp(18px,4vw,54px); letter-spacing: normal; text-transform: none; font-size: .86rem }
+.offer-bar button { border: 0; background: transparent; color: inherit; font: inherit; font-weight: 750; text-align: left; cursor: pointer }
+.hero .offer-bar[hidden] { display: none }
+.discovery { margin-block: clamp(28px,5vw,70px); scroll-margin-top: 90px }
+.discovery-head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 16px }
+.discovery-head h2 { margin: 0; color: var(--ink); font-size: clamp(2rem,4vw,3.1rem); letter-spacing: -.055em; line-height: 1.06 }
+.discovery-head p { margin: 8px 0 0; color: var(--muted) }
+.rank-switch { display: inline-flex; padding: 4px; border-radius: 32px; background: var(--paper-2); border: 1px solid var(--line) }
+.rank-switch button { border: none; background: transparent; color: var(--ink); padding: 9px 20px; border-radius: 30px; font: inherit; cursor: pointer }
+.rank-switch [aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.rank-row { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(205px,23%,315px); gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; padding: 20px 2px; }
+.rank-card { scroll-snap-align: start; text-align: left; border: 1px solid var(--line); border-radius: 22px; background: var(--white); color: var(--ink); padding: 18px; font: inherit; display: grid; gap: 7px; align-content: start; cursor: pointer; box-shadow: var(--shadow-sm) }
+.rank-card:hover { border-color: var(--green-2) }
+.rank-card img { width: 100%; height: clamp(130px,13vw,175px); object-fit: contain; margin-block: 7px 12px; }
+.rank-card small { color: var(--muted) }
+.rank-card strong { font-size: 1.06rem; line-height: 1.28 }
+.rank-card span { margin-top: 3px; font-weight: 650 }
