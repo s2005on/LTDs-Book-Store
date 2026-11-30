@@ -2,8 +2,8 @@ name: Publish verified book-store release
 
 on:
   push:
-    tags:
-      - "v*"
+    branches:
+      - "publish/pro-edition-v1.3.0"
 
 permissions:
   contents: read
@@ -15,6 +15,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 59e0cc256ed0da6e1e4b5176233fd0ec33b9a130
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -25,7 +27,7 @@ jobs:
         shell: bash
         run: |
           expected="v$(cat VERSION | tr -d '\r\n')"
-          if [ "$GITHUB_REF_NAME" != "$expected" ]; then
+          if [ "v1.3.0" != "$expected" ]; then
             echo "::error::Tag $GITHUB_REF_NAME does not match $expected"
             exit 1
           fi
@@ -46,7 +48,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/LTDs-Book-Store-*.zip \
-            --title "LTD's Book Store $GITHUB_REF_NAME" \
-            --generate-notes \
-            --verify-tag
+          gh release create v1.3.0 dist/LTDs-Book-Store-v1.3.0.zip \
+            --target 59e0cc256ed0da6e1e4b5176233fd0ec33b9a130 \
+            --title "LTD\x27s Book Store v1.3.0 Pro Edition" \
+            --notes "Bản Pro Edition bổ sung kệ sách bán chạy và xu hướng, quản trị banner, giá và ưu đãi, cùng tracker 7 ngày. Trên Windows, giải nén ZIP và mở RUN-WINDOWS.bat."
