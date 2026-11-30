@@ -258,6 +258,10 @@
           <section class="card">
             <h2>Chỉnh sửa Banner quảng cáo</h2>
             <form id="bannerForm">
+              <label>Sách trên banner<select name="featured_book" id="featuredBook"></select></label>
+              <button type="button" class="btn alt" id="editFeatured">Sửa giá sách trong kho</button>
+              <label>Ưu đãi trên banner<select name="featured_promo" id="featuredPromo"></select></label>
+              <button type="button" class="btn alt" id="editOffer">Quản lý mã và giá trị giảm</button>
               <label>Dòng thông báo trên cùng<input name="announcement_text" required maxlength="180"></label>
               <div class="grid-2">
                 <label>Nhãn nhỏ Hero<input name="hero_eyebrow" required maxlength="100"></label>
@@ -284,6 +288,9 @@
                 <button class="btn alt" type="button" id="resetBannerBtn">Khôi phục mặc định</button>
               </div>
             </form>
+            <h3>Hiệu quả cửa hàng · 7 ngày</h3>
+            <p id="discoveryTracker" aria-live="polite"></p>
+            <button type="button" class="btn alt" id="refreshTracker">Cập nhật số liệu</button>
           </section>
         </div>
       </div>
@@ -332,7 +339,8 @@
         if (me.role === 'admin') {
           el('loginPanel').hidden = true; el('workspace').hidden = false;
           el('who').textContent = 'Moderator: ' + me.username;
-          await Promise.all([loadSiteConfig(), load(), stats(), loadBannerForm(), loadLibraryImages()]);
+          await Promise.all([loadSiteConfig(), load(), stats(), loadLibraryImages()]);
+          await loadBannerForm();
         } else {
           el('loginPanel').hidden = false; el('workspace').hidden = true;
         }
@@ -406,10 +414,7 @@
       if (val) { el('imageUrl').value = val; el('preview').src = val.startsWith('/') ? val : '/' + val; el('preview').hidden = false; el('previewPlaceholder').hidden = true; el('imageFile').value = ''; }
     };
 
-    el('books').onclick = async e => {
-      const edit = e.target.closest('[data-edit]'), remove = e.target.closest('[data-remove]'), plus10 = e.target.closest('[data-plus10]');
-      if (edit) {
-        const b = items.find(x => x.id === edit.dataset.edit); if (!b) return;
+    function editInventoryBook(b) {
         editing = b.id;
         for (const field of ['name', 'category', 'label', 'description']) f.elements[field].value = b[field] || '';
         f.elements.price.value = b.price ?? '';
@@ -420,6 +425,13 @@
         el('preview').hidden = false; el('previewPlaceholder').hidden = true;
         el('bookStatus').value = b.status || (b.in_stock ? 'available' : 'sold_out');
         el('formTitle').textContent = 'Chỉnh sửa: ' + b.name; el('editor').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    el('books').onclick = async e => {
+      const edit = e.target.closest('[data-edit]'), remove = e.target.closest('[data-remove]'), plus10 = e.target.closest('[data-plus10]');
+      if (edit) {
+        const b = items.find(x => x.id === edit.dataset.edit); if (!b) return;
+        editInventoryBook(b);
       } else if (plus10) {
         const b = items.find(x => x.id === plus10.dataset.plus10); if (!b) return;
         const newQty = Number(b.stock_qty || 0) + 10;
@@ -506,6 +518,7 @@
       el('tabCrm').classList.toggle('active', tab === 'crm');
       el('tabPromos').classList.toggle('active', tab === 'promos');
       el('tabMod').classList.toggle('active', tab === 'mod');
+      if (tab === 'mod') { syncBannerOptions(); loadTracker(); }
       if (tab === 'orders') loadOrders();
       if (tab === 'crm') loadCrmData();
     }
@@ -709,7 +722,7 @@
         const desc = pr.type === 'percent' ? `Giảm ${pr.value}% (tối đa ${money(pr.max_discount)})` : `Giảm ${money(pr.value)}`;
         return `<div class="promo-row">
           <div><b>${safe(pr.code)}</b> · <span class="tag ${pr.active ? '' : 'out'}">${pr.active ? 'Đang bật' : 'Đã tắt'}</span><div class="muted">${desc} · Đơn từ ${money(pr.min_order)} · ${pr.show_public ? 'Hiện gợi ý công khai' : 'Mã riêng tư'}</div></div>
-          <div style="display:flex;gap:6px"><button class="btn alt" type="button" data-toggle-promo="${idx}">${pr.active ? 'Tắt' : 'Bật'}</button><button class="btn warn" type="button" data-del-promo="${idx}">Xóa</button></div>
+          <div style="display:flex;gap:6px"><button class="btn alt" type="button" data-edit-promo="${idx}">Sửa</button><button class="btn alt" type="button" data-toggle-promo="${idx}">${pr.active ? 'Tắt' : 'Bật'}</button><button class="btn warn" type="button" data-del-promo="${idx}">Xóa</button></div>
         </div>`;
       }).join('') : '<p class="muted">Chưa có mã giảm giá nào. Trang bán hàng hiện đang ẩn ô nhập mã.</p>';
     }
@@ -736,6 +749,13 @@
     });
 
     el('promoList').onclick = async e => {
+      const edit = e.target.closest('[data-edit-promo]');
+      if (edit) {
+        const pr = siteCfg.promos[Number(edit.dataset.editPromo)];
+        el('pCode').value = pr.code; el('pType').value = pr.type; el('pValue').value = pr.value;
+        el('pMinOrder').value = pr.min_order; el('pMaxDiscount').value = pr.max_discount;
+        el('pShowPublic').checked = pr.show_public; el('pValue').focus(); return;
+      }
       const tog = e.target.closest('[data-toggle-promo]'), del = e.target.closest('[data-del-promo]');
       if (tog) {
         const idx = Number(tog.dataset.togglePromo);
@@ -782,6 +802,7 @@
 
     // Banner Editor
     const DEFAULT_BANNER = {
+      featured_book: 'hsg8', featured_promo: '',
       announcement_text: "LTD's BOOK STORE · CHỌN SÁCH ĐÚNG, HỌC TẬP HIỆU QUẢ",
       hero_eyebrow: 'CHỌN SÁCH ĐÚNG · HỌC TOÁN TỐT',
       hero_title_line1: 'Mỗi trang sách,',
@@ -792,7 +813,30 @@
       coming_soon_eyebrow: 'ĐÓN ĐẦU KIẾN THỨC', coming_soon_title: 'Sách', coming_soon_highlight: 'sắp ra mắt.',
       coming_soon_description: 'Khám phá những đầu sách đang chuẩn bị phát hành. Đăng ký nhận thông báo ngay khi sách mở bán chính thức.'
     };
+    function syncBannerOptions() {
+      const book = el('featuredBook'), promo = el('featuredPromo');
+      const prevBook = book.value, prevPromo = promo.value;
+      book.replaceChildren(new Option('Ẩn sách nổi bật', ''), ...items.map(b => new Option(b.name, b.id)));
+      promo.replaceChildren(new Option('Không hiển thị mã', ''), ...(siteCfg?.enable_promos ? siteCfg.promos : [])
+        .filter(p => p.active && p.show_public).map(p => new Option(p.code, p.code)));
+      book.value = prevBook; promo.value = prevPromo;
+    }
+    async function loadTracker() {
+      try {
+        const d = await api('/api/admin/discovery');
+        el('discoveryTracker').textContent = d.views + ' lượt mở chi tiết · ' + d.clicks +
+          ' lượt bấm sách trên banner · ' + d.orders + ' đơn tạo trong kỳ đã hoàn tất · Tổng giá trị ' + money(d.value);
+      } catch { el('discoveryTracker').textContent = 'Chưa tải được số liệu.'; }
+    }
+    el('refreshTracker').onclick = loadTracker;
+    el('editFeatured').onclick = () => {
+      const book = items.find(b => b.id === el('featuredBook').value);
+      if (!book) { msg('Chọn sách cần chỉnh giá.', true); return; }
+      switchTab('books'); editInventoryBook(book); f.elements.price.focus();
+    };
+    el('editOffer').onclick = () => switchTab('promos');
     async function loadBannerForm() {
+      syncBannerOptions();
       try { const b = await api('/api/banner'); for (const [k, v] of Object.entries(b)) if (bf.elements[k]) bf.elements[k].value = v; } catch {}
     }
     bf.addEventListener('submit', async e => {

@@ -353,10 +353,12 @@ function renderCart() {
   }
 
   if ($('shipProgressText') && $('shipProgressFill')) {
-    const target = freeshipThreshold || 200000;
-    const pct = Math.min(100, Math.round((subtotal / target) * 100));
+    const target = freeshipThreshold;
+    const pct = target > 0 ? Math.min(100, Math.round((subtotal / target) * 100)) : 0;
     $('shipProgressFill').style.width = pct + '%';
-    if (subtotal === 0) {
+    if (!shippingEnabled || !baseShippingFee || !target) {
+      $('shipProgressText').textContent = 'Phí giao hàng: ' + money(shippingEnabled ? baseShippingFee : 0);
+    } else if (subtotal === 0) {
       $('shipProgressText').textContent = `Miễn phí vận chuyển cho đơn từ ${money(target)}`;
     } else if (subtotal >= target) {
       $('shipProgressText').innerHTML = '🎉 <b>Tuyệt vời!</b> Đơn hàng được Miễn phí vận chuyển';
@@ -409,6 +411,9 @@ async function loadAndRenderReviews(bookId) {
 function showProductDetails(id) {
   const product = products.find((item) => item.id === id);
   if (!product) return;
+  if (!viewedBooks.has(id)) {
+    viewedBooks.add(id); trackDiscovery('view', id);
+  }
   pushRecent(id);
   const available = isAvailable(product);
   const qty = stockQtyOf(product);
@@ -428,7 +433,7 @@ function showProductDetails(id) {
           <div class="detail-price">${price}</div>
           <span class="detail-stock-badge ${available ? 'in' : 'out'}">${product.status === 'coming_soon' ? 'Sắp phát hành' : available ? `Còn hàng (${qty} cuốn)` : 'Tạm hết hàng'}</span>
         </div>
-        <div class="detail-meta">Giao hàng tận nơi · Miễn phí vận chuyển cho đơn từ ${money(freeshipThreshold)} · Hỗ trợ đổi trả nếu sách lỗi in ấn.</div>
+        <div class="detail-meta">Giao hàng tận nơi · ${shippingEnabled && baseShippingFee && freeshipThreshold ? 'Miễn phí giao từ ' + money(freeshipThreshold) : 'Phí giao ' + money(shippingEnabled ? baseShippingFee : 0)} · Hỗ trợ đổi trả nếu sách lỗi in ấn.</div>
         <div class="detail-cta-group">
           ${product.status === 'coming_soon'
             ? `<button class="button button-primary" type="button" data-detail-waitlist="${escapeHTML(product.id)}">🔔 Nhận thông báo khi mở bán</button>`
@@ -644,10 +649,74 @@ async function refreshBooksFromServer() {
   }
 }
 
+let featuredId = 'hsg8', featuredCode = '', publicOffers = [];
+let rankings = { sellers: [], trending: [] };
+let rankLoaded = false, activeRank = 'sellers';
+const viewedBooks = new Set();
+
+function trackDiscovery(event, id) {
+  fetch('/api/discovery/events', {method: 'POST', keepalive: true,
+    headers: {'Content-Type': 'application/json'}, body: JSON.stringify({event, book_id: id})
+  }).catch(() => {});
+}
+
+function renderRanking() {
+  const trending = activeRank === 'trending';
+  const entries = rankings[activeRank].map(row => ({
+    book: products.find(p => p.id === row.book_id), value: row.value
+  })).filter(row => row.book);
+  $('rankCaption').textContent = entries.length
+    ? (trending ? 'Được xem nhiều trong 7 ngày qua.' : 'Theo số cuốn trong các đơn đã hoàn tất.')
+    : (rankLoaded ? 'Chưa đủ dữ liệu xếp hạng. Khám phá các sách trong danh mục.' : 'Sách gợi ý từ danh mục.');
+  const cards = entries.length ? entries : products.filter(isAvailable).slice(0, 6).map(book => ({book}));
+  $('rankRow').innerHTML = cards.map(({book, value}) => {
+    const label = value === undefined ? book.category : value + (trending ? ' lượt xem' : ' cuốn đã bán');
+    return '<button type="button" class="rank-card" data-book="' + escapeHTML(book.id) + '"><small>' +
+      escapeHTML(label) + '</small><img loading="lazy" alt="" src="' + escapeHTML(book.image) +
+      '"><strong>' + escapeHTML(book.name) + '</strong><span>' +
+      (book.price == null ? 'Đang cập nhật giá' : money(book.price)) + '</span></button>';
+  }).join('');
+  document.querySelectorAll('[data-rank]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.rank === activeRank)));
+}
+
+async function loadRankings() {
+  try {
+    const response = await fetch('/api/discovery', {cache:'no-store'});
+    if (response.ok) { rankings = await response.json(); rankLoaded = true; }
+  } catch {}
+  renderRanking();
+}
+
+function setupDiscovery() {
+  $('heroCount').textContent = products.length;
+  const book = products.find(p => p.id === featuredId);
+  if (book) {
+    const cover = document.querySelector('.hero-book-front img');
+    cover.src = book.image; cover.alt = book.name;
+    $('offerOpen').textContent = book.name + ' · ' + (book.price == null ? 'Xem sách' : money(book.price)) + ' ↗';
+    $('offerOpen').onclick = () => { trackDiscovery('banner_click', book.id); showProductDetails(book.id); };
+    const promo = publicOffers.find(p => p.code === featuredCode);
+    if (promo) {
+      const amount = promo.type === 'percent' ? promo.value + '%' : money(promo.value);
+      $('offerPromo').textContent = promo.code + ' · Giảm ' + amount +
+        (promo.min_order ? ' cho đơn từ ' + money(promo.min_order) : '') +
+        (promo.type === 'percent' && promo.max_discount ? ' · tối đa ' + money(promo.max_discount) : '');
+    }
+    $('offerBar').hidden = false;
+  } else { document.querySelector('.hero-book-front').hidden = true; }
+  document.querySelectorAll('[data-rank]').forEach(btn => btn.onclick = () => { activeRank = btn.dataset.rank; loadRankings(); });
+  $('rankRow').onclick = event => {
+    const card = event.target.closest('[data-book]');
+    if (card) showProductDetails(card.dataset.book);
+  };
+  loadRankings();
+}
+
 async function loadSiteConfig() {
   try {
     const cfg = await fetch('/api/site-config', { cache: 'no-store' }).then(r => r.ok ? r.json() : null);
     if (!cfg) return;
+    publicOffers = cfg.public_promos || [];
     if (cfg.theme_preset) document.documentElement.dataset.theme = cfg.theme_preset;
     if (cfg.contact_name && $('contactNameVal')) $('contactNameVal').textContent = cfg.contact_name;
     if (cfg.contact_phone && $('contactPhoneVal')) $('contactPhoneVal').textContent = cfg.contact_phone;
@@ -657,10 +726,13 @@ async function loadSiteConfig() {
     if ($('coming-soon') && cfg.show_coming_soon === false) $('coming-soon').hidden = true;
 
     shippingEnabled = Boolean(cfg.enable_shipping_fee);
-    freeshipThreshold = Number(cfg.freeship_threshold || 200000);
-    baseShippingFee = Number(cfg.shipping_fee || 25000);
+    freeshipThreshold = Number(cfg.freeship_threshold ?? 200000);
+    baseShippingFee = Number(cfg.shipping_fee ?? 25000);
+    const thresholdApplies = shippingEnabled && baseShippingFee > 0 && freeshipThreshold > 0;
+    $('heroShipping').textContent = thresholdApplies ? money(freeshipThreshold) : money(shippingEnabled ? baseShippingFee : 0);
+    $('shippingLabel').textContent = thresholdApplies ? 'Miễn phí giao từ' : 'Phí vận chuyển';
     if ($('activeFilterSummary')) {
-      $('activeFilterSummary').textContent = `MIỄN PHÍ VẬN CHUYỂN ĐƠN TỪ ${money(freeshipThreshold).toUpperCase()}`;
+      $('activeFilterSummary').textContent = thresholdApplies ? `Miễn phí giao từ ${money(freeshipThreshold)}` : `Phí giao hàng: ${money(shippingEnabled ? baseShippingFee : 0)}`;
     }
 
     if (Array.isArray(cfg.categories) && cfg.categories.length) {
@@ -686,6 +758,7 @@ async function loadBanner() {
   try {
     const b = await fetch('/api/banner', { cache: 'no-store' }).then(r => r.ok ? r.json() : null);
     if (!b) return;
+    featuredId = b.featured_book ?? 'hsg8'; featuredCode = b.featured_promo || '';
     if ($('announcementText') && b.announcement_text) $('announcementText').textContent = b.announcement_text;
     if ($('heroEyebrow') && b.hero_eyebrow) $('heroEyebrow').textContent = b.hero_eyebrow;
     if ($('heroTitle') && b.hero_title_line1) {
@@ -709,6 +782,7 @@ async function init() {
   await Promise.all([loadSiteConfig(), loadBanner()]);
   const ok = await refreshBooksFromServer();
   if (!ok) return;
+  setupDiscovery();
 
   try {
     const me = await fetch('/api/me').then(r => r.json());

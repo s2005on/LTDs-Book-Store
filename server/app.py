@@ -19,6 +19,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
+from typing import Literal
 from uuid import uuid4
 
 import pydantic
@@ -97,6 +98,10 @@ def verify(password: str, saved: str) -> bool:
 def init_db():
     with database() as db:
         db.executescript('''
+            CREATE TABLE IF NOT EXISTS discovery_daily (
+                day TEXT NOT NULL, event TEXT NOT NULL, book_id TEXT NOT NULL,
+                hits INTEGER NOT NULL, PRIMARY KEY(day, event, book_id)
+            );
             CREATE TABLE IF NOT EXISTS seed_history (key TEXT PRIMARY KEY);
             CREATE TABLE IF NOT EXISTS site_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS users (
@@ -372,6 +377,8 @@ class WaitlistCreate(BaseModel):
 
 
 DEFAULT_BANNER = {
+    'featured_book': 'hsg8',
+    'featured_promo': '',
     'announcement_text': "LTD's BOOK STORE · CHỌN SÁCH ĐÚNG, HỌC TẬP HIỆU QUẢ",
     'hero_eyebrow': 'CHỌN SÁCH ĐÚNG · HỌC TOÁN TỐT',
     'hero_title_line1': 'Mỗi trang sách,',
@@ -464,6 +471,8 @@ def compute_shipping(subtotal: int, cfg: dict) -> int:
 
 
 class BannerConfig(BaseModel):
+    featured_book: str = Field(default="hsg8", max_length=120)
+    featured_promo: str = Field(default="", max_length=24)
     announcement_text: str = Field(min_length=2, max_length=180)
     hero_eyebrow: str = Field(min_length=2, max_length=100)
     hero_title_line1: str = Field(min_length=2, max_length=100)
@@ -1153,17 +1162,69 @@ def admin_stats(request: Request):
         }
 
 
+class DiscoveryEvent(BaseModel):
+    event: Literal['view', 'banner_click']
+    book_id: str = Field(min_length=1, max_length=120)
+
+
+@app.post('/api/discovery/events', status_code=204)
+def record_discovery_event(body: DiscoveryEvent):
+    with database() as db:
+        db.execute("""INSERT INTO discovery_daily(day, event, book_id, hits)
+                      SELECT date('now'), ?, id, 1 FROM books WHERE id=?
+                      ON CONFLICT(day, event, book_id) DO UPDATE SET hits=hits+1""",
+                   (body.event, body.book_id))
+    return Response(status_code=204)
+
+
+@app.get('/api/discovery')
+def discovery():
+    with database() as db:
+        sellers = db.execute("""SELECT i.book_id, SUM(i.quantity) AS value
+                                FROM order_items i JOIN orders o ON i.order_id=o.id
+                                JOIN books b ON i.book_id=b.id
+                                WHERE o.status='completed'
+                                GROUP BY i.book_id ORDER BY value DESC, i.book_id LIMIT 8""")
+        trending = db.execute("""SELECT d.book_id, SUM(d.hits) AS value FROM discovery_daily d
+                                 JOIN books b ON b.id=d.book_id
+                                 WHERE event='view' AND day>=date('now','-6 days')
+                                 GROUP BY d.book_id ORDER BY value DESC, d.book_id LIMIT 8""")
+        return {'sellers': [dict(row) for row in sellers], 'trending': [dict(row) for row in trending]}
+
+
+@app.get('/api/admin/discovery')
+def discovery_tracker(request: Request):
+    require(request, admin=True)
+    with database() as db:
+        counts = dict(db.execute("""SELECT event, SUM(hits) FROM discovery_daily
+                                    WHERE day>=date('now','-6 days') GROUP BY event"""))
+        sales = db.execute("""SELECT COUNT(*), COALESCE(SUM(total),0) FROM orders
+                              WHERE status='completed' AND date(created_at)>=date('now','-6 days')""").fetchone()
+        return {'views': counts.get('view', 0), 'clicks': counts.get('banner_click', 0),
+                'orders': sales[0], 'value': sales[1]}
+
+
+def read_banner(db):
+    row = db.execute("SELECT value FROM site_settings WHERE key='banner_config'").fetchone()
+    try:
+        saved = json.loads(row['value']) if row else {}
+    except (ValueError, TypeError):
+        saved = {}
+    if not isinstance(saved, dict):
+        saved = {}
+    return {key: saved[key] if isinstance(saved.get(key), str) else default
+            for key, default in DEFAULT_BANNER.items()}
+
+
 @app.get('/api/banner')
 def get_banner():
     with database() as db:
-        row = db.execute("SELECT value FROM site_settings WHERE key='banner_config'").fetchone()
-        if not row:
-            return dict(DEFAULT_BANNER)
-        try:
-            saved = json.loads(row['value'])
-            return {**DEFAULT_BANNER, **{k: v for k, v in saved.items() if k in DEFAULT_BANNER and isinstance(v, str)}}
-        except Exception:
-            return dict(DEFAULT_BANNER)
+        banner = read_banner(db)
+        cfg = load_site_config(db)
+        public_codes = {p['code'] for p in cfg['promos'] if p['active'] and p['show_public']}
+        if not cfg['enable_promos'] or banner['featured_promo'] not in public_codes:
+            banner['featured_promo'] = ''
+        return banner
 
 
 @app.put('/api/admin/banner')
