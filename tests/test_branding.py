@@ -1,4 +1,4 @@
-"""Branding regression checks for the current GitHub source (v0.5.1)."""
+"""Branding regression checks for the storefront and release package."""
 import unittest
 from pathlib import Path
 from fastapi.testclient import TestClient

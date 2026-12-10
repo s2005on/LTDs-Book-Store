@@ -14,12 +14,13 @@ class ServerSmokeTests(unittest.TestCase):
     def setUpClass(cls):
         cls.client = TestClient(app)
 
-    def test_health_endpoint_reports_ui_stage(self):
+    def test_health_endpoint_reports_release_version(self):
         response = self.client.get("/health")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["status"], "ok")
         self.assertTrue(response.json()["api_ready"])
-        self.assertEqual(response.json()["stage"], "art-edition-v1.2.1")
+        self.assertEqual(response.json()["stage"], "pro-edition")
+        self.assertEqual(response.json()["version"], (ROOT / "VERSION").read_text().strip())
 
     def test_storefront_is_served(self):
         response = self.client.get("/")
