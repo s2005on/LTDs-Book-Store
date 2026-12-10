@@ -1,6 +1,8 @@
 # LTD's Book Store
 
-**CSE3045 · [Hồ sơ cuối kỳ](docs/README.md) · [Hồ sơ Buổi 9](docs/B9.md) · [Kế hoạch cá nhân 4 tuần](docs/05-schedule.md)**
+**CSE3045 · Lâm Hải Sơn · MSSV 23110216**
+
+[Báo cáo cuối kỳ (PDF, 23 trang)](docs/cuoi-ky/bao-cao.pdf) · [Slide (PDF, 10 trang)](docs/cuoi-ky/thuyet-trinh.pdf) · [Hồ sơ bàn giao và kịch bản demo](docs/FINAL-HANDOVER.md)
 
 [![CI — Windows & Ubuntu](https://github.com/s2005on/LTDs-Book-Store/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/s2005on/LTDs-Book-Store/actions/workflows/ci.yml)
 [![Release workflow](https://github.com/s2005on/LTDs-Book-Store/actions/workflows/release.yml/badge.svg)](https://github.com/s2005on/LTDs-Book-Store/actions/workflows/release.yml)
@@ -63,7 +65,7 @@ LTDs-Book-Store/
 ├── scripts/                   # Đóng gói ZIP và xác minh file
 ├── docs/                      # Hồ sơ đồ án, Sprint, thiết kế, QA và minh chứng
 │   └── evidence/              # Quy định lưu ảnh/log kiểm thử đúng phiên bản
-├── deploy/                    # Tài liệu triển khai (chưa dùng VPS)
+├── deploy/                    # Tài liệu triển khai (systemd và Nginx)
 ├── RUN-WINDOWS.bat            # Chạy website trên Windows
 ├── start.py                   # Khởi động môi trường Python
 ├── VERSION                    # Phiên bản mã nguồn GitHub
@@ -109,7 +111,7 @@ GitHub Actions chạy kiểm thử trên **Windows và Ubuntu**, đóng gói và
 | Thiết kế | [System Design](docs/03-system-design.md) · [WBS](docs/04-wbs.md) |
 | Quản lý tiến độ | [Schedule](docs/05-schedule.md) · [Scrum](docs/06-scrum-team.md) · [Sprint Tracker](docs/SPRINT-TRACKER.md) |
 | Kiểm chứng | [Test Plan](docs/TEST-PLAN.md) · [Ma trận minh chứng](docs/ACADEMIC-TRACEABILITY.md) |
-| Báo cáo học phần | [B2](docs/B2-REPORT.md) · [Midterm](docs/MIDTERM.md) · [Final Report](docs/FINAL-REPORT.md) |
+| Báo cáo học phần | [B2](docs/B2-REPORT.md) · [Midterm](docs/MIDTERM.md) · [Báo cáo cuối kỳ](docs/cuoi-ky/bao-cao.pdf) |
 | Bàn giao | [Final Handover](docs/FINAL-HANDOVER.md) · [Release Checklist](docs/RELEASE-CHECKLIST.md) |
 
 **[Mở toàn bộ mục lục tài liệu →](docs/README.md)**
@@ -117,7 +119,7 @@ GitHub Actions chạy kiểm thử trên **Windows và Ubuntu**, đóng gói và
 ## 8. An toàn và giới hạn
 
 - Không commit `.env`, mật khẩu, token, `.venv/`, `server/data/`, file SQLite hoặc dữ liệu khách hàng.
-- Chưa triển khai VPS; dịch vụ mặc định chỉ lắng nghe ở `127.0.0.1`.
+- Bản demo dùng cho buổi thi chạy trên localhost. [Biên bản triển khai và cách kiểm tra VPS](docs/FINAL-HANDOVER.md).
 - Không sử dụng tính năng thanh toán demo để nhận tiền thật.
 - Kết quả kiểm thử/báo cáo chỉ được đánh dấu hoàn thành khi có log, commit và minh chứng đúng phiên bản.
 

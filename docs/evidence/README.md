@@ -1,5 +1,7 @@
 # Minh chứng kiểm thử và tiến độ LTD's Book Store
 
+**Bản trình thi v1.3.0:** [Log Python, JavaScript và ảnh trên hai kích thước màn hình](2026-12-10/README.md). Phần dưới lưu quy trình và mốc kiểm tra trước khi chốt giao diện.
+
 Mốc ứng dụng đã kiểm tra là [1d5f3e6](https://github.com/s2005on/LTDs-Book-Store/tree/1d5f3e6656c9f7d7f931f476d78f053edf95d91b). [CI trên Windows và Ubuntu](https://github.com/s2005on/LTDs-Book-Store/actions/runs/44733697561) lưu kết quả tự động. [Hồ sơ B9](../B9.md) ghi riêng kết quả chạy trên ZIP. Ảnh và log dùng thử giao diện sẽ bổ sung theo từng commit.
 
 ## Quy tắc tên thư mục

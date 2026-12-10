@@ -1,19 +1,25 @@
-# Hồ sơ bàn giao LTD's Book Store
+# Bàn giao cuối kỳ CSE3045 · LTD’s Book Store
 
-## Mốc dùng để phát triển giao diện
+**Lâm Hải Sơn · 23110216 · Trường Đại học Việt Nhật.** Bản trình diễn là v1.3.0 Pro Edition, commit `59e0cc256ed0da6e1e4b5176233fd0ec33b9a130`.
 
-| Nội dung | Đối chiếu |
+| Thành phần | Mở khi chấm |
 |---|---|
-| Mã nguồn | **v1.3.0 Pro Edition** tại [1d5f3e6](https://github.com/s2005on/LTDs-Book-Store/tree/1d5f3e6656c9f7d7f931f476d78f053edf95d91b), nhập qua [PR #14](https://github.com/s2005on/LTDs-Book-Store/pull/14). |
-| Người mua | Lọc sách, thêm vào giỏ, gửi đơn, xem lại mã và trạng thái trong tài khoản. |
-| Quản trị | Quản lý sách, ảnh, tồn kho và cập nhật trạng thái đơn. |
-| Vận hành | [Chạy trên Windows](../START-HERE.md). Dùng dữ liệu thử khi tạo tài khoản và đơn hàng. |
-| Kiểm chứng | [CI trên Windows và Ubuntu](https://github.com/s2005on/LTDs-Book-Store/actions/runs/44733697561) đã đạt tại mốc trên. Xem [kế hoạch thử](TEST-PLAN.md) và [minh chứng](evidence/README.md). |
-| Trạng thái bàn giao | Đang nâng cấp UI. Commit trình diễn và kết quả nghiệm thu cuối sẽ được ghi sau. |
+| Báo cáo cá nhân | [PDF, 23 trang](cuoi-ky/bao-cao.pdf) |
+| Thuyết trình và câu hỏi bảo vệ | [PDF, 10 trang](cuoi-ky/thuyet-trinh.pdf) |
+| Mã nguồn ứng dụng và ZIP | [Tag v1.3.0](https://github.com/s2005on/LTDs-Book-Store/tree/v1.3.0) · [Tải ZIP phát hành](https://github.com/s2005on/LTDs-Book-Store/releases/download/v1.3.0/LTDs-Book-Store-v1.3.0.zip) |
+| Tiến độ, thay đổi và đóng góp | [Kế hoạch](05-schedule.md) · [Nhật ký](SPRINT-TRACKER.md) · [Phần việc cá nhân](TEAM.md) |
+| Kiểm chứng | [Log và kết quả](evidence/2026-12-10/README.md) · [CI của bản phát hành](https://github.com/s2005on/LTDs-Book-Store/actions/runs/46383825212) |
 
-## Khi chọn bản trình diễn
+## Trình diễn trong phòng thi
 
-1. Ghi commit, ngày thử, môi trường và cách chạy lại từ bản tải sạch.
-2. Với tài khoản khách, đặt sách còn hàng, ghi mã, tải lại và đối chiếu số lượng, tổng tiền. Với tài khoản quản trị, xác nhận đơn rồi kiểm tra trạng thái phía khách.
-3. Thử một điều kiện bị từ chối, chẳng hạn đặt số lượng vượt tồn kho. Ghi phản hồi quan sát được và kiểm tra không phát sinh đơn mới.
-4. Lưu kết quả đạt, chưa đạt hoặc chưa thử, cùng lỗi còn mở và ảnh hoặc log đã bỏ thông tin riêng tư. Dùng cùng commit trong báo cáo và demo ngày thi.
+1. Giải nén ZIP vào thư mục riêng, chạy `RUN-WINDOWS.bat` theo [hướng dẫn](../START-HERE.md). Chạy thử trước buổi thi để cài thư viện và tạo tài khoản quản trị.
+2. Mở cửa hàng tại `http://127.0.0.1:8017/`. Dùng cửa sổ thường cho khách và cửa sổ riêng tư cho quản trị. Đăng ký khách bằng dữ liệu thử.
+3. Chọn sách còn hàng, ghi giá và số lượng. Đặt đơn, lưu mã, tải lại trang tài khoản. Đối chiếu dòng sách, phí giao và tổng tiền theo cấu hình hiện hành.
+4. Trong quản trị, mở cùng mã đơn và xác nhận. Quay lại phía khách, tải lại để thấy trạng thái. Mở [ca thử đơn hàng](../tests/test_orders.py) để đối chiếu tình huống khách hủy sau xác nhận, API trả 409.
+5. Mở [cấu hình banner và tracker](CONFIG.md). Giải thích vì sao đơn vừa xác nhận chưa đóng góp vào kệ Bán chạy, và vì sao cùng một người xem nhiều lần có thể tăng lượt xem Xu hướng.
+
+## Triển khai tại phòng lab
+
+Ngày 08/12/2026, kết quả trên terminal của VPS cho thấy `/health` qua sv25 trả HTTP 200, project `ltds-book-store`, version `1.3.0`, api_ready `true` sau khi sửa vòng lặp chuyển hướng. Khi kiểm tra lại ngày 10/12, cả sv25 và sv28 trả trang 404 tại `/health`. Vì vậy địa chỉ dùng để trình diễn trong hồ sơ này là localhost. Tệp dữ liệu và tài khoản quản trị thuộc từng máy cài đặt.
+
+Kết quả CI và các ca kiểm thử dùng dữ liệu giả. Thanh toán và giao hàng ngoài đời nằm ngoài phạm vi trình diễn.

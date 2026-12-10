@@ -6,15 +6,14 @@ Tài liệu kỹ thuật, quản lý dự án, kiểm thử và bàn giao của 
 
 ## Hồ sơ dự án cá nhân cuối kỳ
 
-Mốc phát triển hiện tại là **v1.3.0 Pro Edition**, đã nhập qua [PR #14](https://github.com/s2005on/LTDs-Book-Store/pull/14). Giao diện còn được chỉnh sửa. Khi chuẩn bị buổi thi, chọn một commit để dùng chung cho báo cáo, bản chạy và demo.
+Bản trình diễn **v1.3.0 Pro Edition**, commit `59e0cc2`.
 
-| Yêu cầu CSE3045 | Hồ sơ đang dùng | Phần cần hoàn thiện |
-|---|---|---|
-| Ý tưởng, người dùng, yêu cầu và thiết kế | [Phạm vi và tiêu chí](B9.md) · [Kiến trúc và dữ liệu](03-system-design.md) | Đối chiếu với chức năng thực tế sau các lần sửa UI. |
-| Lập kế hoạch và giải trình từng tuần | [Kế hoạch 4 tuần](05-schedule.md) · [Nhật ký và mốc Git](SPRINT-TRACKER.md) | Ghi ngày thật, chênh lệch so với kế hoạch, lý do thay đổi và kết quả thử. |
-| Sản phẩm, kiểm thử và bàn giao | [Trạng thái bản Pro](FINAL-HANDOVER.md) · [Minh chứng](evidence/README.md) | Lưu kết quả của luồng thành công và một ca lỗi trên bản chọn để demo. |
-| Đóng góp cá nhân và nguồn | [Phần việc và nguồn](TEAM.md) | Xác nhận phần tự làm, phần tái sử dụng, công cụ hỗ trợ và phản hồi thực tế. |
-| Báo cáo và thuyết trình | Báo cáo cá nhân khoảng 20–30 trang theo hướng dẫn học phần, tài liệu trình bày và demo | Soạn sau khi chốt giao diện. Nộp cùng repo và commit hoặc tag theo lịch thi. |
+| Nội dung nộp | Tài liệu |
+|---|---|
+| Báo cáo và slide | [Báo cáo 23 trang](cuoi-ky/bao-cao.pdf) · [Thuyết trình 10 trang](cuoi-ky/thuyet-trinh.pdf) |
+| Mã nguồn và cách chạy | [Release v1.3.0](https://github.com/s2005on/LTDs-Book-Store/releases/tag/v1.3.0) · [Khởi động](../START-HERE.md) |
+| Tiến độ và phần việc | [Nhật ký](SPRINT-TRACKER.md) · [Đóng góp cá nhân](TEAM.md) |
+| Kiểm chứng và demo | [Bằng chứng chạy](evidence/2026-12-10/README.md) · [Bàn giao](FINAL-HANDOVER.md) |
 
 ## 1. Bắt đầu và tổng quan
 
