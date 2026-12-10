@@ -1,5 +1,5 @@
 [Unit]
-Description=Math Book Store UI Foundation
+Description=LTD’s Book Store v1.3.0
 After=network.target
 
 [Service]

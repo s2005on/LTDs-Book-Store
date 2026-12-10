@@ -44,14 +44,14 @@ Khi lưu bằng chứng: ghi ngày, commit/tag, hệ điều hành, bước th�
 
 ## 5. Quy tắc dữ liệu và phạm vi
 
-- Chạy local, **chưa triển khai VPS** theo ưu tiên hiện tại.
+- Chạy demo cục bộ theo [hướng dẫn](../START-HERE.md). Kết quả thử VPS nằm trong [hồ sơ bàn giao](FINAL-HANDOVER.md).
 - Sao lưu `server/data/` trước khi đổi phiên bản; bảo vệ `.env` và mật khẩu admin.
 - Chỉ dùng ảnh bìa do chủ dự án cung cấp hoặc có quyền sử dụng. Ưu tiên WebP chất lượng đủ hiển thị; không thay đổi thiết kế bìa.
 - Trước khi sử dụng thực tế phải kiểm tra bảo mật, lỗi mạng, bảo vệ dữ liệu khách và các luồng tiền/đơn; hiện mặc định là **đồ án demo nội bộ**.
 
 ## 6. Trạng thái đồng bộ
 
-Xem [REPO-SYNC-STATUS.md](REPO-SYNC-STATUS.md), [RELEASE-INTAKE-v1.2.1.md](RELEASE-INTAKE-v1.2.1.md), [VERSION-INTAKE.md](VERSION-INTAKE.md) và [ACADEMIC-TRACEABILITY.md](ACADEMIC-TRACEABILITY.md). **Bản ZIP v1.2.1 đang dùng trên máy chưa đồng nghĩa với mã nguồn `main` hiện tại (v0.5.1)**. Cần đối chiếu, nhập và kiểm thử trước khi phát hành phiên bản v1.2.1 từ GitHub.
+Xem [REPO-SYNC-STATUS.md](REPO-SYNC-STATUS.md), [RELEASE-INTAKE-v1.2.1.md](RELEASE-INTAKE-v1.2.1.md), [VERSION-INTAKE.md](VERSION-INTAKE.md) và [ACADEMIC-TRACEABILITY.md](ACADEMIC-TRACEABILITY.md). Bản dùng trong buổi thi là [release v1.3.0](https://github.com/s2005on/LTDs-Book-Store/releases/tag/v1.3.0).
 
 ## 7. Bàn giao học phần và các bản ZIP tiếp theo
 

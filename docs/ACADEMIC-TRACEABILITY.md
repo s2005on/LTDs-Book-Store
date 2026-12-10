@@ -2,6 +2,17 @@
 
 **Mốc hiện hành:** v1.3.0 Pro Edition. Các bảng v0.5.1 bên dưới là ghi nhận lịch sử. [Đối chiếu nguồn và phiên bản](REPO-SYNC-STATUS.md) · [Nghiệm thu Buổi 9](B9.md).
 
+## Đối chiếu bản trình thi
+
+| Yêu cầu | Hiện vật | Cách kiểm tra |
+|---|---|---|
+| Lập kế hoạch và kiểm soát thay đổi | [Kế hoạch bốn tuần](05-schedule.md) · [Nhật ký](SPRINT-TRACKER.md) | Đối chiếu mục tiêu ban đầu với PR nhập bản Pro, yêu cầu banner và mốc phát hành. |
+| Đơn hàng và phân quyền | [Mã xử lý](../server/app.py) · [Test đơn hàng](../tests/test_orders.py) | Theo cùng mã đơn qua tài khoản khách và quản trị, giải thích mã lỗi 403 và 409. |
+| Bán chạy, Xu hướng và banner | [Cấu hình](CONFIG.md) · [Test khám phá](../tests/test_discovery.py) | Phân biệt số cuốn bán với lượt mở sách và lượt bấm banner. |
+| Bàn giao, giải trình cá nhân | [Sổ bàn giao](FINAL-HANDOVER.md) · [Đóng góp](TEAM.md) · [Log](evidence/2026-12-10/README.md) | Chạy cùng phiên bản với báo cáo và mở minh chứng tương ứng. |
+
+## Hồ sơ lưu tại mốc v0.5.1
+
 **Mục đích:** tổng hợp tài liệu và minh chứng kiểm thử của chính LTD's Book Store để báo cáo đồ án có thể kiểm chứng được.
 
 **Cơ sở thực tế:** nhánh `main` LTD's Book Store ở thời điểm soạn hồ sơ đang là **v0.5.1**; bản ZIP local **v1.2.1** chưa nhập đầy đủ vào GitHub. Mọi kết quả kiểm thử phải ghi rõ phiên bản/commit.

@@ -13,7 +13,7 @@
 | R07 | UI lỗi do cache trình duyệt | Trung bình | Thấy giao diện/ảnh cũ | Versioning asset, hard reload, test Guest và regular |
 | R08 | Không có bằng chứng Sprint/Test/PR | Cao | Khó chứng minh đồ án | Evidence theo version và commit; traceability matrix |
 | R09 | Scope tăng trước kỳ nộp | Trung bình | Chậm tiến độ | Must/Should/Could, kiểm soát thay đổi mỗi sprint |
-| R10 | VPS/HTTPS chưa triển khai | Thấp ở giai đoạn local | Chưa chạy public | Ghi ngoài phạm vi hiện tại, không công bố production |
+| R10 | Tên miền lab đổi dịch vụ | Trung bình | Link demo có thể trả 404 | Chuẩn bị bản chạy cục bộ và kiểm tra /health trước buổi thi |
 
 ## Ưu tiên xử lý
 

@@ -1,5 +1,7 @@
 # Verification — LTD's Book Store
 
+**Bản trình thi ngày 10/12/2026.** [Kết quả trên mã nguồn 59e0cc2](docs/evidence/2026-12-10/README.md) · [CI của bản phát hành](https://github.com/s2005on/LTDs-Book-Store/actions/runs/46383825212).
+
 ## Kết quả của v1.3.0 Pro Edition
 
 [CI trên Windows và Ubuntu](https://github.com/s2005on/LTDs-Book-Store/actions/runs/44733697561) đã đạt trên commit [1d5f3e6](https://github.com/s2005on/LTDs-Book-Store/tree/1d5f3e6656c9f7d7f931f476d78f053edf95d91b). [Hồ sơ bàn giao hiện hành](docs/FINAL-HANDOVER.md) liệt kê phạm vi và các ca cần thử lại khi giao diện thay đổi.
