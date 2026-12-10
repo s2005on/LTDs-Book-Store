@@ -13,12 +13,3 @@
 | 04/12/2026 | Tổng hợp báo cáo và slide theo bản v1.3.0 | [Báo cáo](cuoi-ky/bao-cao.pdf) · [Slide](cuoi-ky/thuyet-trinh.pdf) | Dùng cùng tag và commit cho nội dung demo. |
 | 08/12/2026 | Chạy thử bản Pro trên VPS, sửa vòng lặp chuyển hướng | [Biên bản bàn giao](FINAL-HANDOVER.md) | Kiểm tra cả trang công khai và ứng dụng sau proxy. |
 | 10/12/2026 | Chạy hồi quy, lưu log, kiểm tra bản bàn giao | [Minh chứng](evidence/2026-12-10/README.md) | Chọn cách chạy local để chủ động khi thi. |
-
-## Ghi một lần nâng cấp giao diện
-
-Mỗi lần hoàn thành một thay đổi, thêm một dòng. Nếu một tuần khác kế hoạch, ghi lý do và việc chuyển tiếp. Với một lỗi hiển thị, lưu cùng kích thước màn hình để dễ đối chiếu trước và sau.
-
-| Tuần / ngày thực hiện | Mục tiêu theo kế hoạch | Thay đổi thực tế và lý do | Commit / PR | Thiết bị, kết quả thử và phản hồi | Việc tiếp theo |
-|---|---|---|---|---|---|
-
-Ưu tiên thử lại tác vụ chịu ảnh hưởng. Ví dụ, nếu sửa bộ lọc, chọn lần lượt hai lớp và đối chiếu từng sách hiển thị với danh mục. Nếu sửa giỏ, đổi số lượng rồi tải lại trang để kiểm tra tổng tiền và số lượng. Chỉ ghi người dùng thử và kết quả sau khi buổi thử diễn ra.

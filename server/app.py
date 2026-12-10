@@ -1,8 +1,4 @@
-"""LTD's Book Store v1.3.0 Artaka Edition: modern local-first book shop, CRM & operations.
-
-Local-first teaching & showcase project with full cart, shipping rules, stock tracking,
-customer profile auto-fill, verified reviews, coming-soon waitlist, and admin analytics.
-"""
+"""FastAPI backend for LTD's Book Store."""
 from __future__ import annotations
 
 import csv
@@ -45,6 +41,7 @@ def _model_to_dict(model: BaseModel) -> dict:
 
 ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT.parent / '.env')
+VERSION = (ROOT.parent / 'VERSION').read_text(encoding='utf-8').strip()
 WEB = ROOT / 'web'
 DATA = Path(os.environ.get('MBS_DATA_DIR', str(ROOT / 'data'))).resolve()
 UPLOADS = DATA / 'uploads'
@@ -62,7 +59,7 @@ PAYMENT_METHODS = {
     'momo': 'Ví điện tử MoMo',
     'vnpay': 'Cổng VNPAY-QR / Thẻ',
 }
-app = FastAPI(title="LTD's Book Store v1.3.0 Artaka Edition", docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title="LTD's Book Store Pro Edition", version=VERSION, docs_url=None, redoc_url=None, openapi_url=None)
 login_attempts: dict[str, list[float]] = {}
 
 
@@ -537,8 +534,8 @@ def health():
     return {
         'status': 'ok',
         'project': 'ltds-book-store',
-        'stage': 'art-edition-v1.2.1',
-        'version': '1.3.0',
+        'stage': 'pro-edition',
+        'version': VERSION,
         'api_ready': True,
     }
 
