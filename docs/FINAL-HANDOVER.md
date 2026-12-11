@@ -20,6 +20,8 @@
 
 ## Triển khai tại phòng lab
 
-Ngày 08/12/2026, kết quả trên terminal của VPS cho thấy `/health` qua sv25 trả HTTP 200, project `ltds-book-store`, version `1.3.0`, api_ready `true` sau khi sửa vòng lặp chuyển hướng. Khi kiểm tra lại ngày 10/12, cả sv25 và sv28 trả trang 404 tại `/health`. Vì vậy địa chỉ dùng để trình diễn trong hồ sơ này là localhost. Tệp dữ liệu và tài khoản quản trị thuộc từng máy cài đặt.
+Ngày 11/12/2026, website tại [sv28.bcse-vju.com](https://sv28.bcse-vju.com) đã hoạt động. Trang chủ, trang đăng nhập và danh mục trả HTTP 200. API quản trị trả 401 với yêu cầu chưa đăng nhập. [Kết quả kiểm tra](evidence/2026-12-11/README.md).
+
+Lệnh triển khai trên VPS sử dụng commit `927eb95`, gồm hồ sơ thi và sửa nhãn phiên bản của /health sau release v1.3.0. Tài khoản, đơn hàng và ảnh tải lên trên sv28 lưu tại `/home/student/ltds-data/`. Tài khoản ở máy sv25 cần được chuyển qua bằng bản sao lưu dữ liệu. Hướng dẫn chạy localhost ở trên dùng khi trình diễn trên laptop.
 
 Kết quả CI và các ca kiểm thử dùng dữ liệu giả. Thanh toán và giao hàng ngoài đời nằm ngoài phạm vi trình diễn.

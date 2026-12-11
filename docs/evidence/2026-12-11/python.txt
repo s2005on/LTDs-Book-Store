@@ -1,0 +1,42 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_expected_repo_structure_exists (test_academic_docs.AcademicDocsTests.test_expected_repo_structure_exists) ... ok
+test_local_markdown_links_resolve (test_academic_docs.AcademicDocsTests.test_local_markdown_links_resolve) ... ok
+test_no_unrelated_project_branding_in_current_sources (test_academic_docs.AcademicDocsTests.test_no_unrelated_project_branding_in_current_sources) ... ok
+test_readme_has_correct_brand_and_repository (test_academic_docs.AcademicDocsTests.test_readme_has_correct_brand_and_repository) ... ok
+test_release_intake_avoids_automatic_publishing (test_academic_docs.AcademicDocsTests.test_release_intake_avoids_automatic_publishing) ... ok
+test_admin_endpoints_require_session_and_csrf (test_art_edition.ArtEditionTests.test_admin_endpoints_require_session_and_csrf) ... ok
+test_banner_edit_persists_and_restores (test_art_edition.ArtEditionTests.test_banner_edit_persists_and_restores) ... ok
+test_promotion_validation_uses_server_rules (test_art_edition.ArtEditionTests.test_promotion_validation_uses_server_rules) ... ok
+test_public_content_and_brand (test_art_edition.ArtEditionTests.test_public_content_and_brand) ... ok
+test_existing_accounts_without_phone_still_work (test_auth_flow.AuthRegistrationTests.test_existing_accounts_without_phone_still_work) ... ok
+test_pages_are_separate_and_are_served (test_auth_flow.AuthRegistrationTests.test_pages_are_separate_and_are_served) ... ok
+test_phone_and_full_name_are_required_and_checked_server_side (test_auth_flow.AuthRegistrationTests.test_phone_and_full_name_are_required_and_checked_server_side) ... ok
+test_signup_saves_profile_and_can_login (test_auth_flow.AuthRegistrationTests.test_signup_saves_profile_and_can_login) ... ok
+test_display_name_all_interfaces (test_branding.LtdBrandingTests.test_display_name_all_interfaces) ... ok
+test_health_slug (test_branding.LtdBrandingTests.test_health_slug) ... ok
+test_package_filename_uses_ltd (test_branding.LtdBrandingTests.test_package_filename_uses_ltd) ... ok
+test_completed_orders_only_contribute_to_sellers (test_discovery.StoreDiscoveryTests.test_completed_orders_only_contribute_to_sellers) ... ok
+test_views_use_a_seven_day_window_and_banner_clicks_are_separate (test_discovery.StoreDiscoveryTests.test_views_use_a_seven_day_window_and_banner_clicks_are_separate) ... ok
+test_canonical_prices (test_images.ProductImageTests.test_canonical_prices) ... ok
+test_full_resolution_book_images (test_images.ProductImageTests.test_full_resolution_book_images) ... ok
+test_catalog_and_health (test_inventory.InventoryTests.test_catalog_and_health) ... ok
+test_login_crud_and_upload (test_inventory.InventoryTests.test_login_crud_and_upload) ... ok
+test_unauthorized_writes_blocked (test_inventory.InventoryTests.test_unauthorized_writes_blocked) ... ok
+test_coming_soon_cannot_be_ordered (test_orders.OrderFlowTests.test_coming_soon_cannot_be_ordered) ... ok
+test_customer_cancel_pending (test_orders.OrderFlowTests.test_customer_cancel_pending) ... ok
+test_order_created_and_status_management (test_orders.OrderFlowTests.test_order_created_and_status_management) ... ok
+test_admin_preview_is_served (test_server.ServerSmokeTests.test_admin_preview_is_served) ... ok
+test_catalog_asset_references_exist (test_server.ServerSmokeTests.test_catalog_asset_references_exist) ... ok
+test_catalog_json_is_served (test_server.ServerSmokeTests.test_catalog_json_is_served) ... ok
+test_health_endpoint_reports_release_version (test_server.ServerSmokeTests.test_health_endpoint_reports_release_version) ... ok
+test_storefront_is_served (test_server.ServerSmokeTests.test_storefront_is_served) ... ok
+test_profile_autofill_and_update (test_v130_workflows.V130WorkflowTests.test_profile_autofill_and_update) ... ok
+test_shipping_fee_threshold_and_tracking_note (test_v130_workflows.V130WorkflowTests.test_shipping_fee_threshold_and_tracking_note) ... ok
+test_stock_deduction_and_auto_restock_on_cancel (test_v130_workflows.V130WorkflowTests.test_stock_deduction_and_auto_restock_on_cancel) ... ok
+test_verified_reviews_waitlist_and_crm (test_v130_workflows.V130WorkflowTests.test_verified_reviews_waitlist_and_crm) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.853s
+
+OK

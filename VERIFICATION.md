@@ -1,5 +1,7 @@
 # Kết quả kiểm thử
 
+[Kiểm tra ngày 11/12/2026](docs/evidence/2026-12-11/README.md) · Website sv28 đã hoạt động, hồi quy trên commit 927eb95 đạt 35 ca Python và 4 ca JavaScript.
+
 | Mốc | Kết quả |
 |---|---|
 | Mã nguồn phát hành v1.3.0, `59e0cc2` | [CI trên Windows và Ubuntu](https://github.com/s2005on/LTDs-Book-Store/actions/runs/46383825212) |

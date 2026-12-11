@@ -6,6 +6,8 @@ Website bán sách tham khảo Toán lớp 6–10. Khách chọn sách theo lớ
 
 [Báo cáo (23 trang)](docs/cuoi-ky/bao-cao.pdf) · [Slide (10 trang)](docs/cuoi-ky/thuyet-trinh.pdf) · [Kịch bản demo](docs/FINAL-HANDOVER.md)
 
+[Mở website trên sv28](https://sv28.bcse-vju.com) · [Kiểm tra ngày 11/12](docs/evidence/2026-12-11/README.md)
+
 ## Chạy trên Windows
 
 1. Cài Python 3.11 trở lên và chọn **Add python.exe to PATH**.
