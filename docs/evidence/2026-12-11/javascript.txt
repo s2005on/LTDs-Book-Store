@@ -1,0 +1,12 @@
+✔ catalog has unique IDs and required product fields (1.069919ms)
+✔ all catalog image references exist (0.260755ms)
+✔ sample price data is consistent (0.208936ms)
+✔ storefront references catalog, CSS and JavaScript (0.556132ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.798341
