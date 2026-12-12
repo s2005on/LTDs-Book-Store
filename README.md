@@ -4,7 +4,7 @@ Website bán sách tham khảo Toán lớp 6–10. Khách chọn sách theo lớ
 
 **Đồ án cá nhân CSE3045 · Lâm Hải Sơn · MSSV 23110216**
 
-[Báo cáo (23 trang)](docs/cuoi-ky/bao-cao.pdf) · · [Kịch bản demo](docs/FINAL-HANDOVER.md)
+[Báo cáo (23 trang)](docs/cuoi-ky/bao-cao.pdf) ·
 
 [Mở website trên sv28](https://sv28.bcse-vju.com) · [Kiểm tra ngày 11/12](docs/evidence/2026-12-11/README.md)
 
