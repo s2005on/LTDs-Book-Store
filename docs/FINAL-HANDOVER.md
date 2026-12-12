@@ -5,7 +5,7 @@
 | Thành phần | Mở khi chấm |
 |---|---|
 | Báo cáo cá nhân | [PDF, 23 trang](cuoi-ky/bao-cao.pdf) |
-| Thuyết trình và câu hỏi bảo vệ | [PDF, 10 trang](cuoi-ky/thuyet-trinh.pdf) |
+| Slide thuyết trình | [PDF, 10 trang](cuoi-ky/thuyet-trinh.pdf) |
 | Mã nguồn ứng dụng và ZIP | [Tag v1.3.0](https://github.com/s2005on/LTDs-Book-Store/tree/v1.3.0) · [Tải ZIP phát hành](https://github.com/s2005on/LTDs-Book-Store/releases/download/v1.3.0/LTDs-Book-Store-v1.3.0.zip) |
 | Tiến độ, thay đổi và đóng góp | [Kế hoạch](05-schedule.md) · [Nhật ký](SPRINT-TRACKER.md) · [Phần việc cá nhân](TEAM.md) |
 | Kiểm chứng | [Log và kết quả](evidence/2026-12-10/README.md) · [CI của bản phát hành](https://github.com/s2005on/LTDs-Book-Store/actions/runs/46383825212) |
