@@ -59,7 +59,8 @@ class AcademicDocsTests(unittest.TestCase):
         self.assertEqual(broken, [], f"Broken local Markdown links: {broken}")
 
     def test_no_unrelated_project_branding_in_current_sources(self):
-        forbidden = ("VNU" + " Food Hola", "vnu" + "-food-hola")
+        repo_link = re.compile(r"github\.com/s2005on/([a-z0-9_.-]+)", re.IGNORECASE)
+        allowed = {"ltds-book-store", "ltds-book-store.git"}
         roots = [ROOT / p for p in ("docs", ".github", "server", "scripts", "tests")]
         files = [ROOT / p for p in ("README.md", "START-HERE.md", "CHANGELOG.md", "VERIFICATION.md")]
         files += [
@@ -70,7 +71,7 @@ class AcademicDocsTests(unittest.TestCase):
         violations = []
         for path in files:
             content = path.read_text(encoding="utf-8", errors="replace")
-            if any(phrase.lower() in content.lower() for phrase in forbidden):
+            if any(name.lower() not in allowed for name in repo_link.findall(content)):
                 violations.append(str(path.relative_to(ROOT)))
         self.assertEqual(violations, [], f"Cross-project references remain: {violations}")
 
